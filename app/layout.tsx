@@ -1,6 +1,6 @@
 import "./globals.css";
 import { Suspense } from "react";
-import { Metadata } from "next";
+import { Metadata, Viewport } from "next";
 
 import { Geist, Geist_Mono } from "next/font/google";
 import { ChromeFooter, ChromeHeader } from "@/components/layout/SiteChrome";
@@ -26,12 +26,25 @@ export const metadata: Metadata = {
   title: "FolioForge | Personal Portfolio Websites for Students",
   description:
     "Get a professional personal portfolio website designed for students, developers and freshers. Packages starting at ₹999.",
+  manifest: "/site.webmanifest",
   openGraph: {
     title: "FolioForge | Personal Portfolio Websites for Students",
     description:
       "Get a professional personal portfolio website designed for students, developers and freshers. Packages starting at ₹999.",
     type: "website",
+    images: [
+      {
+        url: "/social/instagram-post.png",
+        width: 1080,
+        height: 1350,
+        alt: "FolioForge — Personal Portfolio Websites for Students",
+      },
+    ],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#090909",
 };
 
 export default function RootLayout({

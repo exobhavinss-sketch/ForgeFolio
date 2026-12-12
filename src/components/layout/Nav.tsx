@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 import { brand, navLinks } from "@/lib/config";
+import { Logo } from "@/components/brand/Logo";
 import { cn } from "@/lib/utils";
 
 export const Nav = () => {
@@ -39,23 +40,9 @@ export const Nav = () => {
         <Link
           href="/"
           aria-label={brand.name}
-          className="inline-flex items-center gap-2 text-foreground/95 hover:text-foreground transition-colors shrink-0"
+          className="inline-flex items-center shrink-0"
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-5 w-5 text-primary"
-            aria-hidden="true"
-          >
-            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
-            <polyline points="21 7 12 12 3 7" />
-            <line x1="12" y1="22" x2="12" y2="12" />
-          </svg>
-          <span className="text-sm font-semibold tracking-tight">{brand.name}</span>
+          <Logo className="h-7 sm:h-8" />
         </Link>
 
         <div className="hidden md:flex items-center justify-center gap-6 lg:gap-9 xl:gap-11">

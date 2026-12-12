@@ -3,8 +3,8 @@
 import * as React from "react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
-import { Lock } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -44,9 +44,14 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-background flex items-center justify-center px-6 py-12">
       <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-8 space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-11 h-11 rounded-full bg-primary/10 text-primary mx-auto flex items-center justify-center">
-            <Lock className="h-5 w-5" />
-          </div>
+          <Image
+            src="/brand/folioforge-icon.svg"
+            alt="FolioForge"
+            width={40}
+            height={40}
+            className="mx-auto h-10 w-10"
+            priority
+          />
           <h1 className="text-2xl font-semibold text-foreground">
             FolioForge Admin
           </h1>

@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 
 import { brand } from "@/lib/config";
+import { Logo } from "@/components/brand/Logo";
 import { buildWhatsAppUrl, getWhatsAppNumber } from "@/lib/utils";
 
 export const Footer = () => {
@@ -70,12 +71,9 @@ export const Footer = () => {
         {/* Brand Left + Multi-column Directory Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 py-8 border-b border-border">
           <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center gap-2.5">
-              <FolioForgeLogo />
-              <div>
-                <p className="text-sm font-semibold text-foreground">{brand.name}</p>
-                <p className="text-[11px] text-muted">{brand.tagline}</p>
-              </div>
+            <div className="space-y-1.5">
+              <Logo className="h-7" responsive={false} priority={false} />
+              <p className="text-[11px] text-muted">{brand.tagline}</p>
             </div>
             <p className="text-xs text-muted leading-relaxed max-w-sm">
               Personal portfolio websites crafted for students, developers, and
@@ -168,24 +166,5 @@ export const Footer = () => {
         </div>
       </div>
     </footer>
-  );
-};
-
-const FolioForgeLogo = () => {
-  return (
-    <div className="h-8 w-8 rounded-lg bg-primary text-white p-1.5 flex items-center justify-center shrink-0">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="w-full h-full"
-      >
-        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
-        <polyline points="22 8.5 12 15.5 2 8.5" />
-      </svg>
-    </div>
   );
 };

@@ -4,6 +4,7 @@ import * as React from "react";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { Logo } from "@/components/brand/Logo";
 import {
   FileCheck2,
   FolderKanban,
@@ -92,8 +93,9 @@ export function AdminShell({
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-border bg-surface p-5 justify-between">
         <div className="space-y-6">
           <div className="flex items-center justify-between px-2">
-            <Link href="/admin" className="font-semibold text-base tracking-tight">
-              FolioForge <span className="text-xs text-primary font-normal">Studio</span>
+            <Link href="/admin" className="inline-flex items-center gap-2">
+              <Logo className="h-6" responsive={false} />
+              <span className="text-xs text-primary font-medium">Studio</span>
             </Link>
           </div>
           {navContent}
@@ -122,8 +124,9 @@ export function AdminShell({
 
       {/* Mobile Header */}
       <header className="lg:hidden sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-md px-4 h-14 flex items-center justify-between">
-        <Link href="/admin" className="font-semibold text-sm">
-          FolioForge Studio
+        <Link href="/admin" className="inline-flex items-center gap-2">
+          <Logo className="h-6" responsive={false} />
+          <span className="text-xs text-primary font-medium">Studio</span>
         </Link>
         <button
           type="button"
