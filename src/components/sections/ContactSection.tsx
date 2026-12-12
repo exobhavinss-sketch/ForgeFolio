@@ -4,7 +4,7 @@ import * as React from "react";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { brand } from "@/lib/config";
-import { getWhatsAppNumber } from "@/lib/utils";
+import { buildWhatsAppUrl, getWhatsAppNumber } from "@/lib/utils";
 
 export const ContactSection = () => {
   const whatsappNumber = getWhatsAppNumber(brand.businessPhone);
@@ -42,9 +42,21 @@ export const ContactSection = () => {
               </h2>
               <p className="text-muted text-sm mb-2">
                 WhatsApp:{" "}
-                {whatsappNumber
-                  ? `+${whatsappNumber}`
-                  : "Available via the enquiry form"}
+                {whatsappNumber ? (
+                  <a
+                    href={buildWhatsAppUrl(
+                      whatsappNumber,
+                      "Hello FolioForge team, I am interested in getting a portfolio website.",
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent hover:underline"
+                  >
+                    +{whatsappNumber}
+                  </a>
+                ) : (
+                  "Available via the enquiry form"
+                )}
               </p>
               <p className="text-muted text-sm">
                 Email:{" "}

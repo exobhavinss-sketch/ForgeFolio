@@ -7,7 +7,10 @@ export function getWhatsAppNumber(fallback = ""): string {
   return raw.replace(/[^\d]/g, "");
 }
 
-export function buildWhatsAppUrl(phone: string, message: string): string {
+export function buildWhatsAppUrl(phone: string, message = ""): string {
   const digits = phone.replace(/[^\d]/g, "");
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message.trim())}`;
+  const trimmed = message.trim();
+  return trimmed
+    ? `https://wa.me/${digits}?text=${encodeURIComponent(trimmed)}`
+    : `https://wa.me/${digits}`;
 }

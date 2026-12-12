@@ -10,8 +10,8 @@ export const brand = {
     "FolioForge helps students establish their professional online presence through beautifully designed personal portfolio websites that showcase their skills, projects, certifications, achievements, resume and professional identity.",
   currency: "INR",
   startingPrice: 999,
-  businessPhone: "",
-  email: "contact@folioforge.in",
+  businessPhone: "+919579111964",
+  email: "bhavinshankur.tech@yahoo.com",
   socials: {
     instagram: "https://instagram.com",
     linkedin: "https://linkedin.com",
