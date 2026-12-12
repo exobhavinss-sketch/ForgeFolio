@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { hashPassword } from "@/lib/security/crypto";
@@ -8,6 +9,9 @@ let dbInstance: DatabaseSync | null = null;
 function resolveDbPath(): string {
   if (process.env.FOLIOFORGE_DB_PATH) {
     return path.resolve(process.env.FOLIOFORGE_DB_PATH);
+  }
+  if (process.env.VERCEL) {
+    return path.join(os.tmpdir(), "folioforge.db");
   }
   return path.resolve(process.cwd(), "data", "folioforge.db");
 }

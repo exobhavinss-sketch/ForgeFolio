@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdminApi } from "@/lib/auth/admin";
+import { brand } from "@/lib/config";
 import { getDb, withTransaction } from "@/lib/db/sqlite";
+import { getWhatsAppNumber } from "@/lib/utils";
 
 const updateSettingsSchema = z.record(z.string(), z.string().max(200));
 
@@ -23,11 +25,12 @@ export async function GET() {
     settings,
     environment: {
       storageProvider:
-        process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
+        (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL) &&
+        process.env.SUPABASE_SERVICE_ROLE_KEY
           ? "Supabase Storage"
           : "Local Signed Storage (storage/public & storage/private)",
       databaseProvider: "SQLite (node:sqlite) + Supabase/Postgres migrations ready",
-      whatsappConfigured: Boolean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
+      whatsappConfigured: Boolean(getWhatsAppNumber(brand.businessPhone)),
     },
   });
 }

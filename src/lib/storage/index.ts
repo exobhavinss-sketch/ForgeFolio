@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 import { getDb } from "@/lib/db/sqlite";
@@ -18,12 +19,19 @@ export interface StoredFileRecord {
 }
 
 function getStorageRoot(): string {
+  if (process.env.VERCEL) {
+    return path.join(os.tmpdir(), "folioforge-storage");
+  }
   return path.resolve(process.cwd(), "storage");
+}
+
+function getSupabaseUrl(): string | undefined {
+  return process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 }
 
 function isSupabaseStorageConfigured(): boolean {
   return Boolean(
-    process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY,
+    getSupabaseUrl() && process.env.SUPABASE_SERVICE_ROLE_KEY,
   );
 }
 
@@ -33,7 +41,7 @@ async function uploadToSupabaseStorage(
   buffer: Buffer,
   mimeType: string,
 ): Promise<void> {
-  const url = `${process.env.SUPABASE_URL!.replace(/\/$/, "")}/storage/v1/object/${bucket}/${objectKey}`;
+  const url = `${getSupabaseUrl()!.replace(/\/$/, "")}/storage/v1/object/${bucket}/${objectKey}`;
   const res = await fetch(url, {
     method: "POST",
     headers: {
@@ -56,7 +64,7 @@ async function createSupabaseSignedUrl(
   objectKey: string,
   expiresInSeconds: number,
 ): Promise<string> {
-  const baseUrl = process.env.SUPABASE_URL!.replace(/\/$/, "");
+  const baseUrl = getSupabaseUrl()!.replace(/\/$/, "");
   const res = await fetch(`${baseUrl}/storage/v1/object/sign/${bucket}/${objectKey}`, {
     method: "POST",
     headers: {
@@ -144,7 +152,7 @@ export async function storeUploadedAsset(params: {
 export function getPublicAssetUrl(objectKey: string | null | undefined): string | null {
   if (!objectKey) return null;
   if (isSupabaseStorageConfigured()) {
-    const baseUrl = process.env.SUPABASE_URL!.replace(/\/$/, "");
+    const baseUrl = getSupabaseUrl()!.replace(/\/$/, "");
     return `${baseUrl}/storage/v1/object/public/portfolio-public-assets/${objectKey}`;
   }
   return `/api/files/public/${objectKey}`;
@@ -208,12 +216,12 @@ export function readLocalStoredFile(
     return null;
   }
 
-  if (!fs.existsSync(fullPath)) {
+  if (!fs.existsSync(/*turbopackIgnore: true*/ fullPath)) {
     return null;
   }
 
   return {
-    buffer: fs.readFileSync(fullPath),
+    buffer: fs.readFileSync(/*turbopackIgnore: true*/ fullPath),
     mimeType: row.mime_type,
     fileName: row.original_name_sanitized,
   };

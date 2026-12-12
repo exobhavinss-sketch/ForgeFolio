@@ -13,8 +13,8 @@ export const brand = {
   businessPhone: "+919579111964",
   email: "bhavinshankur.tech@yahoo.com",
   socials: {
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
+    instagram: "https://www.instagram.com/bhv.dev",
+    linkedin: "https://www.linkedin.com/in/bhavin-shankur-8421a0371",
   },
 };
 
